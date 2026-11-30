@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הזמנת עבודה · וילת צלילים | yishai.digital</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="הזמנת עבודה לחתימה דיגיטלית.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="הזמנת עבודה · וילת צלילים">
+<meta property="og:description" content="ממלאים פרטים, בוחרים מסלול וחותמים באצבע. דקתיים.">
+<meta property="og:image" content="https://yishai.digital/og.jpg">
+<link rel="icon" type="image/svg+xml" href="../../brand/yishai-icon.svg">
+<link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png">
+<meta name="theme-color" content="#2f5d50">
+<link rel="stylesheet" href="/src/order.css">
+</head>
+<body>
+<header class="top"><img src="../../brand/yishai-digital-white.svg" alt="yishai.digital" width="220" height="62"></header>
+
+<main class="wrap">
+  <form id="f" novalidate>
+    <section class="card">
+      <p class="eyebrow">yishai.digital · וילת צלילים</p>
+      <h1>הזמנת עבודה</h1>
+      <p class="lead">ניהול פייסבוק ואינסטגרם, ופניות ישירות לאמצע השבוע. ממלאים פרטים, בוחרים מסלול וחותמים באצבע.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">01</span>פרטי המזמין</h2>
+      <label for="biz">שם העסק</label>
+      <input type="text" id="biz" value="וילת צלילים" autocomplete="organization">
+      <label for="name">שם המזמין</label>
+      <input type="text" id="name" autocomplete="name" required>
+      <label for="taxid">ח.פ. / ע.מ. / ת.ז.</label>
+      <input type="text" id="taxid" inputmode="numeric" dir="ltr">
+      <label for="phone">טלפון</label>
+      <input type="tel" id="phone" autocomplete="tel" dir="ltr">
+      <label for="email">מייל לחשבוניות</label>
+      <input type="email" id="email" autocomplete="email" dir="ltr">
+      <label for="start">תאריך התחלה <small>(לא חובה)</small></label>
+      <input type="date" id="start">
+    </section>
+
+    <section class="card">
+      <h2><span class="n">02</span>מה כלול</h2>
+      <ol class="steps">
+        <li><b>ניהול פייסבוק ואינסטגרם.</b> 2 פוסטים בשבוע, בימים קבועים. כל פוסט עולה גם כסטורי עם כפתור לוואטסאפ, וגם בכרטיס הגוגל של הוילה. כתיבה, עיצוב ותזמון עליי. פעם בחודש אתם מאשרים את הפוסטים של החודש הבא, בהודעה אחת.</li>
+        <li><b>פניות ישירות לאמצע השבוע.</b> עד 60 פניות חדשות בחודש (בערך 15 בשבוע) למדריכי טיולים, חברות טיולים, קבוצות רכיבה וקבוצות מטיילים מכל הארץ שמגיעים לנגב. הודעה אישית ותזכורת אחת למי שלא ענה. הפניות מגיעות ישר לוואטסאפ שלכם.</li>
+        <li><b>דיווח פעם בשבוע.</b> כמה אנשים ראו, למי פניתי, מי חזר, ומה משנים.</li>
+      </ol>
+      <div class="need"><b>מה אני צריך מכם:</b> גישת עריכה לאינסטגרם ולפייסבוק, החלטה אם יש הטבה לאמצע השבוע, והמלצות ותמונות חדשות כשיש.</div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">03</span>בחירת מסלול</h2>
+      <div class="plans" role="radiogroup" aria-label="מסלול">
+        <label class="plan dark"><input type="radio" name="plan" value="3m">
+          <span class="tx"><b>התחייבות ל-3 חודשים</b><span>10% הנחה על כל החבילה. ₪6,750 לשלושת החודשים.</span></span>
+          <span class="pr">₪2,250<small>לחודש + מע"מ</small></span>
+        </label>
+        <label class="plan"><input type="radio" name="plan" value="mm">
+          <span class="tx"><b>בלי התחייבות</b><span>חודש אחרי חודש.</span></span>
+          <span class="pr">₪2,500<small>לחודש + מע"מ</small></span>
+        </label>
+      </div>
+      <ul class="terms">
+        <li>כל המחירים לפני מע"מ.</li>
+        <li>בהתחייבות: 3 חודשים מלאים, ו-10% הנחה על כל החבילה.</li>
+        <li>העברה בנקאית, עם חשבונית מס.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">04</span>אישור וחתימה</h2>
+      <label class="check"><input type="checkbox" id="agree">בחתימה אני מאשר/ת את הזמנת העבודה ואת המסלול שסימנתי.</label>
+      <div class="sighead"><span>חתמו כאן באצבע</span><button type="button" id="clear" class="link">ניקוי</button></div>
+      <canvas id="pad" class="pad" aria-label="משטח חתימה"></canvas>
+      <button class="btn" type="submit" id="go">אישור וחתימה</button>
+      <p class="err" id="err" role="alert"></p>
+    </section>
+  </form>
+
+  <section class="card done" id="done" hidden>
+    <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>נחתם, תודה</h1>
+    <p class="lead">נשאר רק לשלוח לי את העותק החתום. לוחצים, בוחרים את ישי בוואטסאפ ושולחים.</p>
+    <img id="preview" class="preview" alt="ההזמנה החתומה">
+    <button class="btn wa" type="button" id="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></svg>שליחה לישי בוואטסאפ</button>
+    <button class="btn ghost" type="button" id="dl">הורדת עותק PDF</button>
+    <p class="small">לא הצליח? <a href="#" id="txt">שליחה כהודעת טקסט</a>, או שלחו את הקובץ ל-<span dir="ltr">050-659-2011</span>.</p>
+    <p class="small"><a href="#" id="back">חזרה לטופס</a></p>
+  </section>
+
+  <p class="foot">ישי, yishai.digital · <span dir="ltr">050-659-2011</span></p>
+</main>
+
+<script type="module" src="/src/order.js"></script>
+</body>
+</html>
