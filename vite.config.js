@@ -7,6 +7,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "index.html"),
         review: resolve(__dirname, "review/index.html"),
+        orderTzlilim: resolve(__dirname, "order/villa-tzlilim/index.html"),
       },
     },
   },
