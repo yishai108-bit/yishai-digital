@@ -17,6 +17,8 @@ fetch(body.dataset.src).then(function (r) { return r.json(); }).then(function (d
   $("client").textContent = d.client;
   $("title").textContent = "התוכן של " + d.month;
   $("sub").textContent = d.posts.length + " פוסטים לאינסטגרם ולפייסבוק, לאישור שלכם";
+  if (d.hello) $("hello").textContent = d.hello; else $("hello").hidden = true;
+  if (d.thanks) $("thanks").textContent = d.thanks;
   $("foot").textContent = d.client + " · התוכן של " + d.month;
   document.title = "התוכן של " + d.month + " · " + d.client + " | yishai.digital";
   d.posts.forEach(render);
