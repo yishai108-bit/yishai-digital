@@ -12,7 +12,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catc
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 var data;
 
-fetch(body.dataset.src).then(function (r) { return r.json(); }).then(function (d) {
+fetch(body.dataset.src, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
   data = d;
   $("client").textContent = d.client;
   $("title").textContent = "התוכן של " + d.month;
