@@ -1,5 +1,7 @@
 // Monthly content approval page. Data: posts.json given by <body data-src>. No backend:
-// the client's answers go to Yishai as one WhatsApp message.
+// the answers are posted to a Google Form in Yishai's account (responses land in a linked sheet).
+var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfzxh4s125FPD_QBNcZ4InH6OMOlFBGv234_j0pfIewLxqqHw/formResponse";
+var FIELD = "entry.525354703";
 var PHONE = "972506592011"; // Yishai's WhatsApp, 050-659-2011
 var body = document.body, base = body.dataset.base;
 var $ = function (id) { return document.getElementById(id); };
@@ -76,5 +78,16 @@ $("send").onclick = function () {
     if (p.question && (s.answer || "").trim()) lines.push("תשובה לשאלה בפוסט " + p.n + ": " + s.answer.trim());
   });
   if ((state.note || "").trim()) lines.push("", "הערה: " + state.note.trim());
-  window.location.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.filter(function (l, i) { return l !== "" || i > 1; }).join("\n"));
+  var msg = lines.filter(function (l, i) { return l !== "" || i > 1; }).join("\n");
+  var fd = new FormData(); fd.append(FIELD, msg);
+  var btn = $("send"); btn.disabled = true;
+  fetch(FORM, { method: "POST", mode: "no-cors", body: fd }).then(function () {
+    state.sent = new Date().toISOString(); save();
+    $("list").hidden = true; document.querySelector(".intro").hidden = true; document.querySelector(".send").hidden = true;
+    $("done").hidden = false; window.scrollTo(0, 0);
+    $("wa").href = "https://api.whatsapp.com/send?phone=" + PHONE + "&text=" + encodeURIComponent(msg);
+  }).catch(function () {
+    btn.disabled = false;
+    $("err").textContent = "השליחה לא עברה. בדקו חיבור לאינטרנט ונסו שוב.";
+  });
 };
