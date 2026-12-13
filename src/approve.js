@@ -15,12 +15,12 @@ var data;
 fetch(body.dataset.src, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
   data = d;
   $("client").textContent = d.client;
-  $("title").textContent = "התוכן של " + d.month;
-  $("sub").textContent = d.posts.length + " פוסטים לאינסטגרם ולפייסבוק, לאישור שלכם";
+  $("title").textContent = d.title || ("התוכן של " + d.month);
+  $("sub").textContent = d.posts.length + " פוסטים לאינסטגרם ולפייסבוק" + (d.title ? ", " + d.month : "") + ", לאישור שלכם";
   if (d.hello) $("hello").textContent = d.hello; else $("hello").hidden = true;
   if (d.thanks) $("thanks").textContent = d.thanks;
-  $("foot").textContent = d.client + " · התוכן של " + d.month;
-  document.title = "התוכן של " + d.month + " · " + d.client + " | yishai.digital";
+  $("foot").textContent = d.client + " · " + (d.title || ("התוכן של " + d.month));
+  document.title = (d.title || ("התוכן של " + d.month)) + " · " + d.client + " | yishai.digital";
   d.posts.forEach(render);
   $("note").value = state.note || "";
   status();
