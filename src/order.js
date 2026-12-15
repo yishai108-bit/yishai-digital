@@ -1,25 +1,12 @@
 import { jsPDF } from "jspdf";
 import logoUrl from "../brand/yishai-digital-onlight.svg";
 
-// ---- Order terms (edit here for a new client) ----
+// Shared engine for the signable work-order pages (/order/<client>/).
+// Each client page has its own small entry file in src/orders/ that calls initOrder(ORDER).
+// ORDER: { title, sub, biz, file, unit, plans: { key: {name, desc, price, unit?} }, steps: [[lead, text]], terms, agree, planLabel? }
 var PHONE = "972506592011"; // Yishai's WhatsApp, 050-659-2011
-var ORDER = {
-  title: "הזמנת עבודה",
-  sub: "ניהול פייסבוק ואינסטגרם, ופניות ישירות לאמצע השבוע",
-  file: "הזמנת-עבודה-וילת-צלילים-חתומה.pdf",
-  plans: {
-    "3m": { name: "התחייבות ל-3 חודשים", desc: "10% הנחה על כל החבילה. ₪6,750 לשלושת החודשים.", price: "₪2,250" },
-    "mm": { name: "בלי התחייבות", desc: "חודש אחרי חודש.", price: "₪2,500" }
-  },
-  steps: [
-    ["ניהול פייסבוק ואינסטגרם.", "2 פוסטים בשבוע. כל פוסט עולה גם כסטורי וגם בכרטיס הגוגל של הוילה. כתיבה, עיצוב ותזמון עליי."],
-    ["פניות ישירות לאמצע השבוע.", "עד 60 פניות חדשות בחודש, למדריכי טיולים, חברות טיולים, קבוצות רכיבה וקבוצות מטיילים מכל הארץ שמגיעים לנגב."],
-    ["דיווח פעם בשבוע.", "כמה אנשים ראו, למי פניתי, מי חזר, ומה משנים."]
-  ],
-  terms: "כל המחירים לפני מע\"מ. העברה בנקאית, עם חשבונית מס.",
-  agree: "בחתימה אני מאשר/ת את הזמנת העבודה ואת המסלול שסימנתי."
-};
 
+export function initOrder(ORDER) {
 var $ = function (id) { return document.getElementById(id); };
 
 // ---------- Signature pad ----------
@@ -116,7 +103,7 @@ async function renderDoc(data) {
   f(400, 22); t("נחתם ב-" + data.date + " בשעה " + data.time, L, y + 38, C.muted, "left");
   y += 92; hr(y);
 
-  y += 70; f(500, 22); t("yishai.digital · " + (data.biz || "וילת צלילים"), R, y, C.accent);
+  y += 70; f(500, 22); t("yishai.digital · " + (data.biz || ORDER.biz), R, y, C.accent);
   y += 74; f(800, 72); t(ORDER.title, R, y);
   y += 50; f(400, 28); t(ORDER.sub, R, y, C.muted);
 
@@ -135,14 +122,15 @@ async function renderDoc(data) {
   y = cardTop + 32 + rowH * 3;
 
   // Chosen plan
-  y += 70; h2("המסלול שנבחר", y);
+  y += 70; h2(ORDER.planLabel || "המסלול שנבחר", y);
   var p = ORDER.plans[data.plan], pTop = y + 24, pH = 150;
   box(L, pTop, R - L, pH, 30, C.deep);
   f(800, 36); t(p.name, R - 40, pTop + 64, "#fff");
   f(400, 23); t(p.desc, R - 40, pTop + 106, C.mint);
   f(800, 60); t(p.price, L + 40, pTop + 80, "#fff", "left");
-  f(500, 21); t("לחודש + מע\"מ", L + 40, pTop + 116, C.mint, "left");
+  f(500, 21); t(p.unit || ORDER.unit, L + 40, pTop + 116, C.mint, "left");
   y = pTop + pH + 40; f(400, 21); t(ORDER.terms, R, y, C.muted);
+  if (ORDER.terms2) { y += 32; t(ORDER.terms2, R, y, C.muted); }
 
   // What's included
   y += 70; h2("מה כלול", y); y += 22;
@@ -192,7 +180,7 @@ async function renderDoc(data) {
   o.fillStyle = C.bg; o.fillRect(0, y + 1, W, H - y);
   o.fillStyle = C.line; o.fillRect(L, H - 80, R - L, 2);
   o.direction = "rtl"; o.font = "400 19px Heebo, sans-serif"; o.fillStyle = C.muted;
-  o.textAlign = "right"; o.fillText((data.biz || "וילת צלילים") + " · הזמנת עבודה · נחתם דיגיטלית ב-" + data.date + " בשעה " + data.time, R, H - 44);
+  o.textAlign = "right"; o.fillText((data.biz || ORDER.biz) + " · הזמנת עבודה · נחתם דיגיטלית ב-" + data.date + " בשעה " + data.time, R, H - 44);
   o.textAlign = "left"; o.fillText("yishai.digital", L, H - 44);
   return out;
 }
@@ -222,7 +210,7 @@ $("f").addEventListener("submit", async function (e) {
   for (var i = 0; i < need.length; i++) if (!v(need[i][0])) return fail("חסר: " + need[i][1] + ".", $(need[i][0]));
   if (!/^\S+@\S+\.\S+$/.test(v("email"))) return fail("כתובת המייל לא נראית תקינה.", $("email"));
   var plan = document.querySelector("input[name=plan]:checked");
-  if (!plan) return fail("צריך לבחור מסלול אחד.", document.querySelector(".plans"));
+  if (!plan) return fail("צריך לבחור " + (ORDER.planLabel ? "חבילה אחת" : "מסלול אחד") + ".", document.querySelector(".plans"));
   if (!$("agree").checked) return fail("צריך לסמן את האישור.", $("agree").parentNode);
   if (inkLength() < 40) return fail("צריך לחתום במשטח החתימה.", pad);
 
@@ -236,7 +224,7 @@ $("f").addEventListener("submit", async function (e) {
     var msg = [
       "היי ישי, חתמתי על הזמנת העבודה.", "",
       "עסק: " + data.biz, "שם: " + data.name, "ח.פ. / ת.ז.: " + data.taxid, "טלפון: " + data.phone, "מייל לחשבוניות: " + data.email,
-      "מסלול: " + p.name + ", " + p.price + " לחודש + מע\"מ",
+      (ORDER.planLabel ? "חבילה: " : "מסלול: ") + p.name + ", " + p.price + " " + (p.unit || ORDER.unit),
       "תאריך התחלה: " + (data.start || "בתיאום"),
       "נחתם דיגיטלית: " + data.date + " בשעה " + data.time
     ].join("\n");
@@ -269,3 +257,4 @@ $("send").onclick = async function () {
 $("dl").onclick = function () { if (result) download(); };
 $("txt").onclick = function (e) { e.preventDefault(); if (result) waText(); };
 $("back").onclick = function (e) { e.preventDefault(); $("done").hidden = true; $("f").hidden = false; };
+}
