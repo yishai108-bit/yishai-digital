@@ -5,6 +5,28 @@ import logoUrl from "../brand/yishai-digital-onlight.svg";
 // Each client page has its own small entry file in src/orders/ that calls initOrder(ORDER).
 // ORDER: { title, sub, biz, file, unit, plans: { key: {name, desc, price, unit?} }, steps: [[lead, text]], terms, agree, planLabel? }
 var PHONE = "972506592011"; // Yishai's WhatsApp, 050-659-2011
+// Apps Script web app "Signed work orders - yishai.digital" (yishai108@gmail.com): emails the signed PDF
+// to yishai.digital@gmail.com and keeps a copy in Drive folder "הזמנות עבודה חתומות".
+var NOTIFY = "https://script.google.com/macros/s/AKfycby1swQhdp0tbG6sAPyMSfVbWDu9j17Zo4easV86-9EWzj7uDKFg9BsUdMnS9mb6t6mU/exec";
+
+function toBase64(blob) {
+  return new Promise(function (ok, no) {
+    var r = new FileReader();
+    r.onload = function () { ok(String(r.result).split(",")[1]); };
+    r.onerror = no; r.readAsDataURL(blob);
+  });
+}
+// Fire-and-forget copy to Yishai's email. The page never waits on it or shows its errors.
+function sendCopy(blob, file, data, msg) {
+  if (!/^https:/.test(NOTIFY)) return Promise.resolve();
+  return toBase64(blob).then(function (b64) {
+    return fetch(NOTIFY, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ pdf: b64, file: file, biz: data.biz, name: data.name, msg: msg })
+    });
+  }).catch(function (e) { console.error("copy failed", e); });
+}
 
 export function initOrder(ORDER) {
 var $ = function (id) { return document.getElementById(id); };
@@ -229,6 +251,7 @@ $("f").addEventListener("submit", async function (e) {
       "נחתם דיגיטלית: " + data.date + " בשעה " + data.time
     ].join("\n");
     result = { file: new File([blob], ORDER.file, { type: "application/pdf" }), msg: msg };
+    sendCopy(blob, ORDER.file, data, msg);
     $("preview").src = canvas.toDataURL("image/jpeg", 0.8);
     $("f").hidden = true; $("done").hidden = false; window.scrollTo(0, 0);
   } catch (err) {
