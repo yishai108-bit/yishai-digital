@@ -10,13 +10,16 @@ var state = {};
 try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-var data;
+var data, NOUN = "פוסטים", ONE = "פוסט";
 
 fetch(body.dataset.src, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
   data = d;
+  if (d.noun) { NOUN = d.noun; ONE = d.one || d.noun; }
+  if (d.steps) { var ol = document.querySelector(".steps"); ol.textContent = ""; d.steps.forEach(function (t) { ol.appendChild(el("li", null, t)); }); }
+  $("all").textContent = "מאשרים את כל ה" + NOUN;
   $("client").textContent = d.client;
   $("title").textContent = d.title || ("התוכן של " + d.month);
-  $("sub").textContent = d.posts.length + " פוסטים לאינסטגרם ולפייסבוק" + (d.title ? ", " + d.month : "") + ", לאישור שלכם";
+  $("sub").textContent = d.posts.length + " " + NOUN + " לאינסטגרם ולפייסבוק" + (d.title ? ", " + d.month : "") + ", לאישור שלכם";
   if (d.hello) $("hello").textContent = d.hello; else $("hello").hidden = true;
   if (d.thanks) $("thanks").textContent = d.thanks;
   $("foot").textContent = d.client + " · " + (d.title || ("התוכן של " + d.month));
@@ -30,13 +33,19 @@ function render(p) {
   var s = state[p.n] = state[p.n] || {};
   var card = el("section", "box post"); card.id = "p" + p.n;
   card.appendChild(el("div", "date", p.day + " · " + p.type));
+  if (p.video) {
+    var vm = el("div", "media reel"), v = el("video"); v.src = base + p.video; if (p.poster) v.poster = base + p.poster;
+    v.controls = true; v.playsInline = true; v.preload = "none"; v.setAttribute("playsinline", ""); vm.appendChild(v); card.appendChild(vm);
+    v.onplay = function () { document.querySelectorAll("video").forEach(function (o) { if (o !== v) o.pause(); }); };
+  } else {
   var tabs = el("div", "tabs"), bPost = el("button", null, "פוסט"), bStory = el("button", null, "סטורי");
   bPost.type = bStory.type = "button"; tabs.append(bPost, bStory); card.appendChild(tabs);
   var media = el("div", "media"), img = el("img"); img.loading = "lazy"; img.alt = "פוסט " + p.n; media.appendChild(img); card.appendChild(media);
   function show(k) { img.src = base + p[k]; media.className = "media " + k; bPost.setAttribute("aria-pressed", k === "post"); bStory.setAttribute("aria-pressed", k === "story"); }
   bPost.onclick = function () { show("post"); }; bStory.onclick = function () { show("story"); }; show("post");
-  card.appendChild(el("p", "cap", p.caption));
-  var tg = el("p", "tags"); ["#וילתצלילים", "#ירוחם", "#וילהבדרום", "#נגב"].forEach(function (t) { var b = el("bdi", null, t); b.dir = "ltr"; tg.append(b, " "); }); card.appendChild(tg);
+  }
+  if (p.caption) card.appendChild(el("p", "cap", p.caption));
+  if (!p.video) { var tg = el("p", "tags"); ["#וילתצלילים", "#ירוחם", "#וילהבדרום", "#נגב"].forEach(function (t) { var b = el("bdi", null, t); b.dir = "ltr"; tg.append(b, " "); }); card.appendChild(tg); }
   if (p.question) {
     var q = el("div", "q"); q.appendChild(el("b", null, "שאלה אליכם: ")); q.appendChild(document.createTextNode(p.question));
     var lq = el("label", null, "התשובה שלכם"); var ta = el("textarea"); ta.rows = 2; ta.value = s.answer || "";
@@ -61,7 +70,7 @@ function render(p) {
 function status() {
   if (!data) return;
   var done = data.posts.filter(function (p) { return state[p.n] && state[p.n].v; }).length;
-  $("status").textContent = done === data.posts.length ? "סימנתם את כל הפוסטים. אפשר לשלוח." : "סימנתם " + done + " מתוך " + data.posts.length + " פוסטים.";
+  $("status").textContent = done === data.posts.length ? "סימנתם את כל ה" + NOUN + ". אפשר לשלוח." : "סימנתם " + done + " מתוך " + data.posts.length + " " + NOUN + ".";
 }
 $("all").onclick = function () {
   data.posts.forEach(function (p) { state[p.n].v = "ok"; $("p" + p.n).paint(); });
@@ -70,13 +79,13 @@ $("all").onclick = function () {
 $("note").oninput = function () { state.note = $("note").value; save(); };
 $("send").onclick = function () {
   var miss = data.posts.filter(function (p) { return !state[p.n].v; });
-  if (miss.length) { $("err").textContent = "חסר סימון בפוסט " + miss.map(function (p) { return p.n; }).join(", ") + "."; $("p" + miss[0].n).scrollIntoView({ behavior: "smooth" }); return; }
+  if (miss.length) { $("err").textContent = "חסר סימון ב" + ONE + " " + miss.map(function (p) { return p.n; }).join(", ") + "."; $("p" + miss[0].n).scrollIntoView({ behavior: "smooth" }); return; }
   $("err").textContent = "";
   var allOk = data.posts.every(function (p) { return state[p.n].v === "ok"; });
-  var lines = ["התוכן של " + data.month + ", " + data.client + ":", allOk ? "מאשרים את כל הפוסטים." : ""];
+  var lines = [(data.title || ("התוכן של " + data.month)) + ", " + data.client + ":", allOk ? "מאשרים את כל ה" + NOUN + "." : ""];
   data.posts.forEach(function (p) {
     var s = state[p.n];
-    if (!allOk) lines.push(p.n + ". " + p.day + ": " + (s.v === "ok" ? "מאשרים" : "שינוי: " + (s.change || "").trim()));
+    if (!allOk) lines.push(p.n + ". " + (p.video ? p.type : p.day) + ": " + (s.v === "ok" ? "מאשרים" : "שינוי: " + (s.change || "").trim()));
     if (p.question && (s.answer || "").trim()) lines.push("תשובה לשאלה בפוסט " + p.n + ": " + s.answer.trim());
   });
   if ((state.note || "").trim()) lines.push("", "הערה: " + state.note.trim());
