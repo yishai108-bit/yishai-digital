@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>העסק האונליין שלך מוכן למכירה? | yishai.digital</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://yishai.digital/quiz/online/">
+<meta name="description" content="10 שאלות, 3 דקות. ציון מתוך 100 ושלושה דברים שמעלים את הערך של העסק.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="העסק האונליין שלך מוכן למכירה?">
+<meta property="og:description" content="10 שאלות, 3 דקות. ציון מתוך 100 ושלושה דברים שמעלים את הערך של העסק.">
+<meta property="og:url" content="https://yishai.digital/quiz/online/">
+<link rel="icon" type="image/svg+xml" href="../../brand/yishai-icon.svg">
+<link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png">
+<meta name="theme-color" content="#2f5d50">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="/src/quiz.css">
+</head>
+<body>
+<header class="top"><a href="../../"><img src="../../brand/yishai-digital-white.svg" alt="yishai.digital" width="220" height="62"></a></header>
+
+<main class="wrap">
+  <div class="card">
+    <section id="intro">
+      <h1>העסק האונליין שלך מוכן למכירה?</h1>
+      <p class="lead">10 שאלות, בערך 3 דקות. בסוף מקבלים ציון מתוך 100 ושלושה דברים שמעלים את הערך של העסק, גם אם לא מתכננים למכור בקרוב.</p>
+      <p class="lead">התשובות נשארות אצלך בדפדפן. לא צריך להשאיר פרטים כדי לראות את הציון.</p>
+      <button class="btn plain" id="start" type="button">מתחילים</button>
+    </section>
+
+    <section id="quiz" hidden>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <p class="step" id="step" aria-live="polite"></p>
+      <h2 id="q" tabindex="-1"></h2>
+      <div class="opts" id="opts"></div>
+      <button class="back" id="back" type="button">חזרה לשאלה הקודמת</button>
+    </section>
+
+    <section id="result" hidden>
+      <p class="step">הציון שלך</p>
+      <p class="score"><b id="score"></b><span>מתוך 100</span></p>
+      <h2 id="rtitle" tabindex="-1"></h2>
+      <p class="lead" id="rtext"></p>
+      <h3>שלושה דברים שיעלו את הערך</h3>
+      <ol class="tips" id="tips"></ol>
+      <p class="lead" id="offer"></p>
+      <a class="btn" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></svg>שליחת התוצאה לישי בוואטסאפ</a>
+      <p class="hint">הכפתור פותח וואטסאפ עם התשובות שלך, ואתה מחליט אם לשלוח. בלי זה אף אחד לא רואה אותן.</p>
+      <button class="back" id="again" type="button">למלא מחדש</button>
+    </section>
+  </div>
+  <p class="fine">שקיפות: אם תבחר להגיש את העסק למתווך או לחברת מימון דרך קישור שאשלח לך, אני מקבל מהם דמי הפניה, ואתה לא משלם על זה יותר. הציון הוא הערכה כללית. הוא לא שומה ולא ייעוץ.</p>
+  <p class="foot">ישי · yishai.digital@gmail.com</p>
+</main>
+
+<script type="module" src="/src/quiz.js"></script>
+</body>
+</html>
