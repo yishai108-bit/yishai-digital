@@ -176,14 +176,19 @@ var PLATFORMS = {
   },
 };
 
-function platformCard(key, note, primary) {
+function platformCard(key, note, primary, r) {
   var p = PLATFORMS[key];
   var card = el("div", "platform" + (primary ? " primary" : ""));
   if (primary) card.appendChild(el("span", "tag", "הכי מתאים לכם"));
   card.appendChild(el("h3", "", p.name));
   card.appendChild(el("p", "", p.why));
   if (note) card.appendChild(el("p", "note", note));
-  card.appendChild(outLink("למעבר ל-" + "\u2068" + p.name + "\u2069", link(key), primary ? "btn btn-primary" : "btn btn-ghost"));
+  if (key === "acquire" && !CONFIG.links.acquire) {
+    // Acquire.com has no referral link: Yishai submits each founder on their referral form himself.
+    card.appendChild(waButton("אכיר לכם אותם, בוואטסאפ", summaryLines(r, "אשמח שתכיר לי את Acquire.com."), !primary));
+  } else {
+    card.appendChild(outLink("למעבר ל-" + "\u2068" + p.name + "\u2069", link(key), primary ? "btn btn-primary" : "btn btn-ghost"));
+  }
   return card;
 }
 
@@ -211,12 +216,12 @@ function ctaOnline(r, box) {
     if (profitIdx >= 1 && !young) {
       var first = kind === 3 ? "acquire" : "empireFlippers";
       var second = kind === 3 ? "empireFlippers" : "acquire";
-      cards.appendChild(platformCard(first, "", true));
-      cards.appendChild(platformCard(second, "", false));
+      cards.appendChild(platformCard(first, "", true, r));
+      cards.appendChild(platformCard(second, "", false, r));
     } else if (profitIdx >= 1 && young) {
-      cards.appendChild(platformCard("flippa", "Empire Flippers דורשים 12 חודשים של הכנסות. עד שתגיעו לשם, Flippa היא המקום.", true));
+      cards.appendChild(platformCard("flippa", "Empire Flippers דורשים 12 חודשים של הכנסות. עד שתגיעו לשם, Flippa היא המקום.", true, r));
     } else {
-      cards.appendChild(platformCard("flippa", "", true));
+      cards.appendChild(platformCard("flippa", "", true, r));
     }
     box.appendChild(cards);
     box.appendChild(el("p", "small", "רוצים שאעזור לבחור? שלחו לי את התוצאה."));

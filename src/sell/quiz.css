@@ -127,3 +127,4 @@ details.card[open] summary::after{content:"−"}
 .platform .btn{width:100%;padding:0 16px}
 @media (max-width:520px){.cta .btn{width:100%;padding:0 18px}}
 @media (max-width:360px){.cta{padding:18px 14px}.platform{padding:14px}.cta .btn,.platform .btn{font-size:15px;padding:0 12px;gap:8px}}
+.cta .platform .btn-wa{background:var(--wa);color:#fff}
