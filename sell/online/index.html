@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>העסק האונליין שלך מוכן למכירה? | yishai.digital</title>
+<meta name="description" content="שאלון קצר לבעלי עסקים אונליין: אמזון, Shopify, אתרי תוכן ותוכנה. ציון מתוך 100 ושלושה דברים שיעלו את הערך.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="העסק האונליין שלך מוכן למכירה?">
+<meta property="og:description" content="שאלון קצר לבעלי עסקים אונליין: אמזון, Shopify, אתרי תוכן ותוכנה. ציון מתוך 100 ושלושה דברים שיעלו את הערך.">
+<meta property="og:url" content="https://yishai.digital/sell/online/">
+<meta property="og:image" content="https://yishai.digital/og.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../brand/yishai-icon.svg">
+<link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png">
+<meta name="theme-color" content="#2f5d50">
+</head>
+<body data-quiz="online">
+<header class="top"><div class="wrap">
+  <a href="/" aria-label="yishai.digital"><img src="../../brand/yishai-digital-onlight.svg" alt="yishai.digital" width="150" height="34"></a>
+  <a class="switch" href="/sell/">עסק רגיל?</a>
+</div></header>
+
+<main class="wrap">
+  <section id="intro">
+    <span class="eyebrow">אמזון · Shopify · אתרי תוכן · תוכנה</span>
+    <h1>העסק האונליין שלך מוכן למכירה?</h1>
+    <p class="lead">השאלות בנויות לפי מה שמתווכים בינלאומיים בודקים לפני שהם מקבלים עסק למכירה. בסוף תקבלו ציון, שלושה דברים לשפר, והמלצה איפה כדאי למכור.</p>
+    <ul class="facts">
+      <li><b>1</b><span>10 שאלות ועוד כמה קצרות. בערך 3 דקות.</span></li>
+      <li><b>2</b><span>ציון מתוך 100, ושלושת הדברים שהכי יעלו את הערך של העסק.</span></li>
+      <li><b>3</b><span>לא צריך להשאיר פרטים כדי לראות את הציון.</span></li>
+    </ul>
+    <button id="start" class="btn btn-primary" type="button">להתחיל את השאלון</button>
+    <p class="fine">מועיל גם אם אתם לא מתכננים למכור בקרוב.</p>
+  </section>
+
+  <section id="quiz" hidden aria-live="polite">
+    <div class="progress" aria-hidden="true"><span id="fill"></span></div>
+    <div class="qhead">
+      <span id="count"></span>
+      <button id="back" type="button">→ חזרה</button>
+    </div>
+    <h1 id="q" tabindex="-1"></h1>
+    <div id="opts" class="opts"></div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="score">
+      <div class="ringbox" role="img" aria-labelledby="scoreLabel">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle id="ring" cx="60" cy="60" r="52"/></svg>
+        <div class="num" id="scoreLabel"><span id="score">0</span><small>מתוך 100</small></div>
+      </div>
+      <h1 id="rtitle" tabindex="-1"></h1>
+    </div>
+    <p id="rtext"></p>
+    <div class="card" id="tipsWrap">
+      <h2 id="tipsTitle"></h2>
+      <ol id="tips"></ol>
+    </div>
+    <div id="cta" class="cta"></div>
+    <details class="card">
+      <summary>הפירוט המלא, שאלה אחרי שאלה</summary>
+      <ul id="breakdown"></ul>
+    </details>
+    <div class="again"><button id="again" class="btn btn-ghost" type="button">לעשות את השאלון מחדש</button></div>
+  </section>
+</main>
+
+<footer class="disclosure"><div class="wrap">
+  <p><b>שקיפות:</b> התשובות נשארות אצלכם ולא נשלחות לאף אחד, אלא אם תלחצו לשלוח לי אותן. חלק מהקישורים כאן הם קישורי הפניה: אם תמכרו דרכם, הזירה משלמת לי חלק מהעמלה שלה, ואתם לא משלמים יותר.</p>
+  <p>הציון הוא הערכה כללית, לא הערכת שווי ולא ייעוץ.</p>
+</div></footer>
+<script type="module" src="/src/sell/quiz.js"></script>
+</body>
+</html>

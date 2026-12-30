@@ -12,6 +12,8 @@ export default defineConfig({
         reportTzlilim: resolve(__dirname, "report/villa-tzlilim/index.html"),
         approveTzlilim: resolve(__dirname, "approve/villa-tzlilim/index.html"),
         approveTzlilimReels: resolve(__dirname, "approve/villa-tzlilim/reels/index.html"),
+        sell: resolve(__dirname, "sell/index.html"),
+        sellOnline: resolve(__dirname, "sell/online/index.html"),
       },
     },
   },
