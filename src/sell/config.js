@@ -14,9 +14,9 @@ export const CONFIG = {
   // Quiz 2 (/sell/online/): referral links. While a link is empty the button goes to the plain site
   // (it still works, but no referral is tracked, so no fee).
   links: {
-    empireFlippers: "", // Empire Flippers referral link
-    acquire: "", // Acquire.com "refer a business" link
-    flippa: "", // Flippa referral link (Partnerstack)
+    empireFlippers: "", // Empire Flippers referral link (application sent 30.12, they approve first)
+    acquire: "", // Acquire.com has NO referral link (each founder is submitted on acquire.com/refer-a-business/). Empty = WhatsApp to Yishai, who introduces them.
+    flippa: "", // Flippa referral link (Partnerstack; application sent 30.12)
     flippaValuation: "", // Flippa free valuation, with the referral code
     eightFig: "", // 8fig growth funding (only used if features.growOffer is true)
   },
