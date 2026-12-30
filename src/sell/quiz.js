@@ -176,16 +176,19 @@ var PLATFORMS = {
   },
 };
 
-function platformCard(key, note, primary, r) {
+function platformCard(key, note, primary, r, soloWa) {
   var p = PLATFORMS[key];
   var card = el("div", "platform" + (primary ? " primary" : ""));
   if (primary) card.appendChild(el("span", "tag", "הכי מתאים לכם"));
   card.appendChild(el("h3", "", p.name));
   card.appendChild(el("p", "", p.why));
   if (note) card.appendChild(el("p", "note", note));
-  if (key === "acquire" && !CONFIG.links.acquire) {
-    // Acquire.com has no referral link: Yishai submits each founder on their referral form himself.
-    card.appendChild(waButton("אכיר לכם אותם, בוואטסאפ", summaryLines(r, "אשמח שתכיר לי את Acquire.com."), !primary));
+  if (soloWa) {
+    // No card links out: one WhatsApp button under the cards does the job (see ctaOnline).
+  } else if (!CONFIG.links[key]) {
+    // No referral link yet (Acquire.com has none at all; EF and Flippa until they approve):
+    // the lead comes to Yishai on WhatsApp and he introduces them, so the referral is not lost.
+    card.appendChild(waButton("אכיר לכם אותם, בוואטסאפ", summaryLines(r, "אשמח שתכיר לי את " + p.name.replace("\u00a0", " ") + "."), !primary));
   } else {
     card.appendChild(outLink("למעבר ל-" + "\u2068" + p.name + "\u2069", link(key), primary ? "btn btn-primary" : "btn btn-ghost"));
   }
@@ -213,19 +216,26 @@ function ctaOnline(r, box) {
   if (r.score >= 41 && goal !== 3) {
     box.appendChild(el("h2", "", "איפה כדאי למכור"));
     var cards = el("div", "platforms");
+    var picks; // [key, note]
     if (profitIdx >= 1 && !young) {
-      var first = kind === 3 ? "acquire" : "empireFlippers";
-      var second = kind === 3 ? "empireFlippers" : "acquire";
-      cards.appendChild(platformCard(first, "", true, r));
-      cards.appendChild(platformCard(second, "", false, r));
+      picks = kind === 3 ? [["acquire", ""], ["empireFlippers", ""]] : [["empireFlippers", ""], ["acquire", ""]];
     } else if (profitIdx >= 1 && young) {
-      cards.appendChild(platformCard("flippa", "Empire Flippers דורשים 12 חודשים של הכנסות. עד שתגיעו לשם, Flippa היא המקום.", true, r));
+      picks = [["flippa", "Empire Flippers דורשים 12 חודשים של הכנסות. עד שתגיעו לשם, Flippa היא המקום."]];
     } else {
-      cards.appendChild(platformCard("flippa", "", true, r));
+      picks = [["flippa", ""]];
     }
+    var soloWa = !picks.some(function (pk) { return CONFIG.links[pk[0]]; });
+    picks.forEach(function (pk, i) { cards.appendChild(platformCard(pk[0], pk[1], i === 0, r, soloWa)); });
     box.appendChild(cards);
-    box.appendChild(el("p", "small", "רוצים שאעזור לבחור? שלחו לי את התוצאה."));
-    box.appendChild(waButton("שליחת התוצאה בוואטסאפ", summaryLines(r, "אשמח לעזרה לבחור איפה למכור."), true));
+    if (soloWa) {
+      // No referral links yet: the lead comes to Yishai, who introduces them, so the referral is not lost.
+      var firstName = PLATFORMS[picks[0][0]].name.replace("\u00a0", " ");
+      box.appendChild(el("p", "small", "שלחו לי את התוצאה, ואכיר לכם אותם ישירות."));
+      box.appendChild(waButton("שליחת התוצאה בוואטסאפ", summaryLines(r, "אשמח שתכיר לי את " + firstName + ".")));
+    } else {
+      box.appendChild(el("p", "small", "רוצים שאעזור לבחור? שלחו לי את התוצאה."));
+      box.appendChild(waButton("שליחת התוצאה בוואטסאפ", summaryLines(r, "אשמח לעזרה לבחור איפה למכור."), true));
+    }
     return;
   }
 

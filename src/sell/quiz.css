@@ -96,7 +96,8 @@ main{flex:1;padding-block:clamp(28px,6vw,56px)}
 .cta .btn-wa:hover{background:#f1f5f2}
 .cta.quiet,.cta:has(.platforms){background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 .cta.quiet p,.cta:has(.platforms) p{color:var(--muted)}
-.cta.quiet .btn-wa{background:var(--wa);color:#fff}
+.cta.quiet .btn-wa,.cta:has(.platforms) .btn-wa{background:var(--wa);color:#fff}
+.cta.quiet .btn-wa:hover,.cta:has(.platforms) .btn-wa:hover{background:#19663f}
 .cta .small{font-size:15px;margin:14px 0 6px}
 .cta .btn{max-width:100%}
 .platforms{display:grid;gap:12px;width:100%}
